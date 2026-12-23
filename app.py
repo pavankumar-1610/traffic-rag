@@ -64,7 +64,14 @@ def index_uploaded(files, chunk_size, chunk_overlap):
 with st.sidebar:
     st.header("⚙️ Settings")
     top_k = st.slider("Chunks to retrieve (top-k)", 1, 10, 6)
-    use_rewrite = st.toggle("Fix spelling with AI before searching", value=True)
+    search_mode = st.radio(
+        "Search method",
+        list(rag.SEARCH_MODES),
+        format_func=rag.SEARCH_MODES.get,
+        help="Compare how each search finds chunks. Hybrid is what the app normally uses.",
+    )
+    use_rewrite = st.toggle("Fix spelling with AI before searching", value=True,
+                            help="Turn off when comparing search methods, so each one gets exactly your words.")
     chunk_size = st.select_slider("Chunk size (characters)", [500, 750, 1000, 1500], value=1000)
     chunk_overlap = st.select_slider("Chunk overlap", [0, 100, 200, 300], value=200)
     temperature = st.slider("Temperature", 0.0, 1.0, 0.1, 0.1)
@@ -76,7 +83,7 @@ with st.sidebar:
     if st.button("Clear chat"):
         st.session_state.messages = []
 
-    st.caption(f"LLM: `{GEMINI_MODEL}` (Google Gemini) · Retrieval: BM25 + FAISS (all-MiniLM-L6-v2)")
+    st.caption(f"LLM: `{GEMINI_MODEL}` (Google Gemini) · Search: {rag.SEARCH_MODES[search_mode]} · Embeddings: all-MiniLM-L6-v2")
 
 
 # ---------- build / pick the index ----------
@@ -138,8 +145,8 @@ def _chain(first, rest):
     yield from rest
 
 
-def show_sources(hits, rewritten=None):
-    with st.expander(f"📚 Sources ({len(hits)} chunks retrieved)"):
+def show_sources(hits, rewritten=None, mode="hybrid"):
+    with st.expander(f"📚 Sources ({len(hits)} chunks · {rag.SEARCH_MODES.get(mode, mode)})"):
         if rewritten:
             st.caption(f"🔎 Searched as: {rewritten}")
         for doc, score in hits:
@@ -152,7 +159,7 @@ for m in st.session_state.messages:
     with st.chat_message(m["role"]):
         st.markdown(m["content"])
         if m.get("hits"):
-            show_sources(m["hits"], m.get("rewritten"))
+            show_sources(m["hits"], m.get("rewritten"), m.get("mode", "hybrid"))
 
 question = st.chat_input("Ask a traffic-rules question...") or st.session_state.pop("pending", None)
 
@@ -166,7 +173,7 @@ if question:
         if use_rewrite:
             with st.spinner("Understanding your question..."):
                 rewritten = rag.rewrite_query(rewrite_llms, question)  # fixes typos, adds legal terms
-        hits = rag.retrieve(index, question, k=top_k, rewritten=rewritten)  # BM25 + FAISS: milliseconds
+        hits = rag.retrieve(index, question, k=top_k, rewritten=rewritten, mode=search_mode)  # milliseconds
         try:
             # stream the answer so words appear as soon as Gemini produces them
             used = {}
@@ -181,5 +188,7 @@ if question:
         except Exception as e:  # all models failed: bad key, no network, quota used up
             reply = f"⚠️ Gemini is not available right now. Please try again in a minute.\n\nDetails: `{e}`"
             st.markdown(reply)
-        show_sources(hits, rewritten)
-    st.session_state.messages.append({"role": "assistant", "content": reply, "hits": hits, "rewritten": rewritten})
+        show_sources(hits, rewritten, search_mode)
+    st.session_state.messages.append(
+        {"role": "assistant", "content": reply, "hits": hits, "rewritten": rewritten, "mode": search_mode}
+    )

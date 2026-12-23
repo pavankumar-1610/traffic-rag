@@ -1,0 +1,808 @@
+{
+ "_how_it_works": "Each question lists 'evidence': groups of words. A retrieved chunk counts as the RIGHT chunk if it contains every word of at least one group (case and spacing ignored). 'answer_any' lists words the final answer should contain (any one is enough). Questions with no evidence should get 'I don't know'. 'set': 'dev' questions (1-30) were used while improving the search, so their score is optimistic; 'new' questions (33-40) were written afterwards and never used for tuning.",
+ "questions": [
+  {
+   "id": 1,
+   "type": "everyday",
+   "question": "What is the fine for riding without a helmet?",
+   "section": "194D",
+   "answer": "Rs 1,000",
+   "answer_any": [
+    "1,000",
+    "1000",
+    "one thousand"
+   ],
+   "evidence": [
+    [
+     "section 129",
+     "1,000/-"
+    ],
+    [
+     "194d.",
+     "one thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 2,
+   "type": "typo",
+   "question": "helmat fine?",
+   "section": "194D",
+   "answer": "Rs 1,000",
+   "answer_any": [
+    "1,000",
+    "1000",
+    "one thousand"
+   ],
+   "evidence": [
+    [
+     "section 129",
+     "1,000/-"
+    ],
+    [
+     "194d.",
+     "one thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 3,
+   "type": "exact",
+   "question": "What is the penalty under section 194D?",
+   "section": "194D",
+   "answer": "Rs 1,000",
+   "answer_any": [
+    "1,000",
+    "1000",
+    "one thousand"
+   ],
+   "evidence": [
+    [
+     "section 129",
+     "1,000/-"
+    ],
+    [
+     "194d.",
+     "one thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 4,
+   "type": "everyday",
+   "question": "what is the fine for drunk and drive?",
+   "section": "185",
+   "answer": "Rs 10,000 (first offence), Rs 15,000 (repeat)",
+   "answer_any": [
+    "10,000",
+    "10000",
+    "ten thousand"
+   ],
+   "evidence": [
+    [
+     "section 185",
+     "breath analyser",
+     "ten thousand rupees",
+     "fifteen thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 5,
+   "type": "typo",
+   "question": "fine for drnk drivng?",
+   "section": "185",
+   "answer": "Rs 10,000 (first offence), Rs 15,000 (repeat)",
+   "answer_any": [
+    "10,000",
+    "10000",
+    "ten thousand"
+   ],
+   "evidence": [
+    [
+     "section 185",
+     "breath analyser",
+     "ten thousand rupees",
+     "fifteen thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 6,
+   "type": "everyday",
+   "question": "What is the penalty for triple riding on a bike?",
+   "section": "194C",
+   "answer": "Rs 1,000",
+   "answer_any": [
+    "1,000",
+    "1000",
+    "one thousand"
+   ],
+   "evidence": [
+    [
+     "194c",
+     "section 128"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 7,
+   "type": "typo",
+   "question": "tripple ridng penalty",
+   "section": "194C",
+   "answer": "Rs 1,000",
+   "answer_any": [
+    "1,000",
+    "1000",
+    "one thousand"
+   ],
+   "evidence": [
+    [
+     "194c",
+     "section 128"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 8,
+   "type": "everyday",
+   "question": "What happens if I drive without a licence?",
+   "section": "181",
+   "answer": "Rs 5,000",
+   "answer_any": [
+    "5,000",
+    "5000",
+    "five thousand"
+   ],
+   "evidence": [
+    [
+     "181",
+     "5,000/-",
+     "section 3"
+    ],
+    [
+     "section 181",
+     "five thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 9,
+   "type": "typo",
+   "question": "driving without licnse fine",
+   "section": "181",
+   "answer": "Rs 5,000",
+   "answer_any": [
+    "5,000",
+    "5000",
+    "five thousand"
+   ],
+   "evidence": [
+    [
+     "181",
+     "5,000/-",
+     "section 3"
+    ],
+    [
+     "section 181",
+     "five thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 10,
+   "type": "everyday",
+   "question": "What is the fine for using a mobile phone while driving?",
+   "section": "184",
+   "answer": "Rs 1,500 first offence (LMV), Rs 10,000 repeat",
+   "answer_any": [
+    "1,500",
+    "1500",
+    "5,000",
+    "five thousand"
+   ],
+   "evidence": [
+    [
+     "handheld",
+     "1,500/-"
+    ],
+    [
+     "section 184",
+     "handheld"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 11,
+   "type": "everyday",
+   "question": "Can I talk on the phone while driving a car?",
+   "section": "184",
+   "answer": "No, it counts as dangerous driving (section 184)",
+   "answer_any": [
+    "184",
+    "dangerous",
+    "handheld",
+    "hand-held"
+   ],
+   "evidence": [
+    [
+     "handheld"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 12,
+   "type": "everyday",
+   "question": "What is the penalty if a minor drives a vehicle?",
+   "section": "199A",
+   "answer": "Guardian/owner: up to 3 years jail and Rs 25,000 fine",
+   "answer_any": [
+    "25,000",
+    "twenty-five thousand",
+    "199a"
+   ],
+   "evidence": [
+    [
+     "juvenile",
+     "twenty-five thousand rupees"
+    ],
+    [
+     "199a",
+     "juvenile"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 13,
+   "type": "everyday",
+   "question": "Can parents be punished if their child drives?",
+   "section": "199A",
+   "answer": "Yes, the guardian or owner is deemed guilty (199A)",
+   "answer_any": [
+    "199a",
+    "guardian",
+    "25,000",
+    "twenty-five thousand"
+   ],
+   "evidence": [
+    [
+     "juvenile",
+     "guardian"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 14,
+   "type": "everyday",
+   "question": "What is the fine for over speeding?",
+   "section": "183",
+   "answer": "LMV Rs 1,000-2,000; heavier vehicles Rs 2,000-4,000",
+   "answer_any": [
+    "1,000",
+    "2,000",
+    "one thousand",
+    "two thousand"
+   ],
+   "evidence": [
+    [
+     "183",
+     "excessive speed",
+     "1,000/-"
+    ],
+    [
+     "light motor vehicle",
+     "not be less than one thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 15,
+   "type": "everyday",
+   "question": "fine for not wearing seat belt",
+   "section": "194B",
+   "answer": "Rs 1,000",
+   "answer_any": [
+    "1,000",
+    "1000",
+    "one thousand"
+   ],
+   "evidence": [
+    [
+     "194b",
+     "seat belt",
+     "1,000/-"
+    ],
+    [
+     "194b.",
+     "safety belt",
+     "one thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 16,
+   "type": "everyday",
+   "question": "What is the penalty for not giving way to an ambulance?",
+   "section": "194E",
+   "answer": "Rs 10,000",
+   "answer_any": [
+    "10,000",
+    "10000",
+    "ten thousand"
+   ],
+   "evidence": [
+    [
+     "194e",
+     "ambulance"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 17,
+   "type": "everyday",
+   "question": "Is there a fine for honking unnecessarily?",
+   "section": "194F",
+   "answer": "Rs 1,000 first offence, Rs 2,000 repeat",
+   "answer_any": [
+    "1,000",
+    "1000",
+    "one thousand"
+   ],
+   "evidence": [
+    [
+     "194f",
+     "horn"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 18,
+   "type": "everyday",
+   "question": "What is the fine for driving without insurance?",
+   "section": "196",
+   "answer": "Rs 2,000 first offence, Rs 4,000 repeat",
+   "answer_any": [
+    "2,000",
+    "2000",
+    "two thousand"
+   ],
+   "evidence": [
+    [
+     "196",
+     "insurance",
+     "2,000/-"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 19,
+   "type": "everyday",
+   "question": "fine for using a vehicle without registration",
+   "section": "192",
+   "answer": "Rs 2,000 first offence (LMV), Rs 5,000 repeat",
+   "answer_any": [
+    "2,000",
+    "5,000",
+    "two thousand",
+    "five thousand"
+   ],
+   "evidence": [
+    [
+     "192",
+     "without registration",
+     "2,000/-"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 20,
+   "type": "everyday",
+   "question": "What is the penalty for racing on a public road?",
+   "section": "189",
+   "answer": "Rs 5,000 first offence, Rs 10,000 repeat",
+   "answer_any": [
+    "5,000",
+    "five thousand"
+   ],
+   "evidence": [
+    [
+     "189",
+     "racing"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 21,
+   "type": "everyday",
+   "question": "Fine for carrying extra passengers in a transport vehicle",
+   "section": "194A",
+   "answer": "Rs 200 per extra passenger",
+   "answer_any": [
+    "200"
+   ],
+   "evidence": [
+    [
+     "194a",
+     "200/-"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 22,
+   "type": "everyday",
+   "question": "What is the fine for overloading a truck?",
+   "section": "194(1)",
+   "answer": "Rs 20,000 + Rs 2,000 per extra tonne",
+   "answer_any": [
+    "20,000",
+    "twenty thousand"
+   ],
+   "evidence": [
+    [
+     "194(1)",
+     "20,000/-",
+     "tonne"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 23,
+   "type": "everyday",
+   "question": "What if a driver refuses to stop the vehicle for weighing?",
+   "section": "194(2)",
+   "answer": "Rs 40,000",
+   "answer_any": [
+    "40,000",
+    "forty thousand"
+   ],
+   "evidence": [
+    [
+     "194(2)",
+     "40,000/-"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 24,
+   "type": "everyday",
+   "question": "What is the fine for running a vehicle without a permit?",
+   "section": "192A",
+   "answer": "Rs 10,000",
+   "answer_any": [
+    "10,000",
+    "ten thousand"
+   ],
+   "evidence": [
+    [
+     "192-a",
+     "permit",
+     "10,000/-"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 25,
+   "type": "everyday",
+   "question": "What is the fine for driving when disqualified from holding a licence?",
+   "section": "182(1)",
+   "answer": "Rs 10,000",
+   "answer_any": [
+    "10,000",
+    "ten thousand"
+   ],
+   "evidence": [
+    [
+     "182(1)",
+     "disqualified",
+     "10,000/-"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 26,
+   "type": "everyday",
+   "question": "What is the penalty for letting someone without a licence drive my vehicle?",
+   "section": "180",
+   "answer": "Rs 5,000",
+   "answer_any": [
+    "5,000",
+    "five thousand"
+   ],
+   "evidence": [
+    [
+     "180",
+     "unauthorized person",
+     "5,000/-"
+    ],
+    [
+     "section 180",
+     "five thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 27,
+   "type": "everyday",
+   "question": "What is the fine if a child is not secured with a seat belt?",
+   "section": "194B(2)",
+   "answer": "Rs 1,000",
+   "answer_any": [
+    "1,000",
+    "1000",
+    "one thousand"
+   ],
+   "evidence": [
+    [
+     "194b(2)",
+     "fourteen",
+     "1,000/-"
+    ],
+    [
+     "fourteen years",
+     "child restraint",
+     "one thousand rupees"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 28,
+   "type": "everyday",
+   "question": "What is the fine for disobeying a police officer's orders?",
+   "section": "179(1)",
+   "answer": "Rs 750 (two-wheelers/LMV), Rs 1,000 (others)",
+   "answer_any": [
+    "750",
+    "1,000",
+    "2,000"
+   ],
+   "evidence": [
+    [
+     "179(1)",
+     "disobedience",
+     "750/-"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 29,
+   "type": "exact",
+   "question": "Which police officers can collect compounding fees in Andhra Pradesh?",
+   "section": "G.O. para 3",
+   "answer": "Officers not below the rank of Sub-Inspector",
+   "answer_any": [
+    "sub-inspector",
+    "sub inspector"
+   ],
+   "evidence": [
+    [
+     "sub- inspector",
+     "compound"
+    ],
+    [
+     "sub-inspector",
+     "compound"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 30,
+   "type": "everyday",
+   "question": "Is there a fine for a loud modified silencer?",
+   "section": "194F(b)",
+   "answer": "Rs 1,000 first offence, Rs 2,000 repeat",
+   "answer_any": [
+    "1,000",
+    "1000",
+    "one thousand"
+   ],
+   "evidence": [
+    [
+     "cut-out",
+     "silencer"
+    ]
+   ],
+   "set": "dev"
+  },
+  {
+   "id": 33,
+   "type": "everyday",
+   "set": "new",
+   "question": "What is the fine for jumping a red light?",
+   "section": "184",
+   "answer": "Counts as dangerous driving (section 184)",
+   "answer_any": [
+    "184",
+    "dangerous"
+   ],
+   "evidence": [
+    [
+     "jumping a red light"
+    ]
+   ]
+  },
+  {
+   "id": 34,
+   "type": "everyday",
+   "set": "new",
+   "question": "fine for no number plate",
+   "section": "177",
+   "answer": "Rs 150-500 (general offence)",
+   "answer_any": [
+    "150",
+    "500",
+    "177"
+   ],
+   "evidence": [
+    [
+     "177",
+     "irregular number"
+    ]
+   ]
+  },
+  {
+   "id": 35,
+   "type": "everyday",
+   "set": "new",
+   "question": "What is the penalty for driving a vehicle in unsafe condition?",
+   "section": "190(2)",
+   "answer": "Rs 1,500 (LMV), Rs 3,000 (others)",
+   "answer_any": [
+    "1,500",
+    "1500",
+    "3,000"
+   ],
+   "evidence": [
+    [
+     "190(2)",
+     "unsafe condition"
+    ]
+   ]
+  },
+  {
+   "id": 36,
+   "type": "everyday",
+   "set": "new",
+   "question": "penalty for driving when mentally unfit",
+   "section": "186",
+   "answer": "Rs 500 first offence (LMV), Rs 1,000 repeat",
+   "answer_any": [
+    "500",
+    "1,000"
+   ],
+   "evidence": [
+    [
+     "186",
+     "mentally"
+    ]
+   ]
+  },
+  {
+   "id": 37,
+   "type": "everyday",
+   "set": "new",
+   "question": "fine for travelling without a ticket in a bus",
+   "section": "178",
+   "answer": "Rs 500",
+   "answer_any": [
+    "500"
+   ],
+   "evidence": [
+    [
+     "178",
+     "without pass or ticket"
+    ]
+   ]
+  },
+  {
+   "id": 38,
+   "type": "everyday",
+   "set": "new",
+   "question": "penalty for selling unsafe vehicle parts",
+   "section": "182A(3)",
+   "answer": "Rs 1,00,000 per component",
+   "answer_any": [
+    "1,00,000",
+    "100000",
+    "one lakh"
+   ],
+   "evidence": [
+    [
+     "182a",
+     "critical safety component"
+    ]
+   ]
+  },
+  {
+   "id": 39,
+   "type": "everyday",
+   "set": "new",
+   "question": "What can happen if I don't produce my driving licence when asked?",
+   "section": "177",
+   "answer": "Rs 150-500 (general offence)",
+   "answer_any": [
+    "150",
+    "500",
+    "177"
+   ],
+   "evidence": [
+    [
+     "177",
+     "not producing dl"
+    ]
+   ]
+  },
+  {
+   "id": 40,
+   "type": "everyday",
+   "set": "new",
+   "question": "fine for carrying a heavy load sticking out of the side of the vehicle",
+   "section": "194(1A)",
+   "answer": "Rs 20,000",
+   "answer_any": [
+    "20,000",
+    "twenty thousand"
+   ],
+   "evidence": [
+    [
+     "194(1a)",
+     "laterally"
+    ]
+   ]
+  },
+  {
+   "id": 31,
+   "type": "out_of_scope",
+   "question": "How do I renew my passport?",
+   "section": "",
+   "answer": "I don't know",
+   "answer_any": [
+    "don't know",
+    "do not know"
+   ],
+   "evidence": [],
+   "set": "new"
+  },
+  {
+   "id": 32,
+   "type": "out_of_scope",
+   "question": "What is the speed limit on national highways in Kerala?",
+   "section": "",
+   "answer": "I don't know",
+   "answer_any": [
+    "don't know",
+    "do not know"
+   ],
+   "evidence": [],
+   "set": "new"
+  }
+ ]
+}

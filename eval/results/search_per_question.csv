@@ -1,0 +1,153 @@
+setup,id,type,question,found,rank
+"v1: FAISS only, plain (first version)",1,everyday,What is the fine for riding without a helmet?,True,4
+"v1: FAISS only, plain (first version)",2,typo,helmat fine?,False,
+"v1: FAISS only, plain (first version)",3,exact,What is the penalty under section 194D?,False,
+"v1: FAISS only, plain (first version)",4,everyday,what is the fine for drunk and drive?,False,
+"v1: FAISS only, plain (first version)",5,typo,fine for drnk drivng?,False,
+"v1: FAISS only, plain (first version)",6,everyday,What is the penalty for triple riding on a bike?,True,3
+"v1: FAISS only, plain (first version)",7,typo,tripple ridng penalty,False,
+"v1: FAISS only, plain (first version)",8,everyday,What happens if I drive without a licence?,True,2
+"v1: FAISS only, plain (first version)",9,typo,driving without licnse fine,True,2
+"v1: FAISS only, plain (first version)",10,everyday,What is the fine for using a mobile phone while driving?,True,2
+"v1: FAISS only, plain (first version)",11,everyday,Can I talk on the phone while driving a car?,True,1
+"v1: FAISS only, plain (first version)",12,everyday,What is the penalty if a minor drives a vehicle?,True,1
+"v1: FAISS only, plain (first version)",13,everyday,Can parents be punished if their child drives?,True,2
+"v1: FAISS only, plain (first version)",14,everyday,What is the fine for over speeding?,True,2
+"v1: FAISS only, plain (first version)",15,everyday,fine for not wearing seat belt,True,1
+"v1: FAISS only, plain (first version)",16,everyday,What is the penalty for not giving way to an ambulance?,True,1
+"v1: FAISS only, plain (first version)",17,everyday,Is there a fine for honking unnecessarily?,True,1
+"v1: FAISS only, plain (first version)",18,everyday,What is the fine for driving without insurance?,True,1
+"v1: FAISS only, plain (first version)",19,everyday,fine for using a vehicle without registration,False,
+"v1: FAISS only, plain (first version)",20,everyday,What is the penalty for racing on a public road?,True,2
+"v1: FAISS only, plain (first version)",21,everyday,Fine for carrying extra passengers in a transport vehicle,True,2
+"v1: FAISS only, plain (first version)",22,everyday,What is the fine for overloading a truck?,True,1
+"v1: FAISS only, plain (first version)",23,everyday,What if a driver refuses to stop the vehicle for weighing?,True,1
+"v1: FAISS only, plain (first version)",24,everyday,What is the fine for running a vehicle without a permit?,False,
+"v1: FAISS only, plain (first version)",25,everyday,What is the fine for driving when disqualified from holding a licence?,True,1
+"v1: FAISS only, plain (first version)",26,everyday,What is the penalty for letting someone without a licence drive my vehicle?,True,1
+"v1: FAISS only, plain (first version)",27,everyday,What is the fine if a child is not secured with a seat belt?,True,1
+"v1: FAISS only, plain (first version)",28,everyday,What is the fine for disobeying a police officer's orders?,True,1
+"v1: FAISS only, plain (first version)",29,exact,Which police officers can collect compounding fees in Andhra Pradesh?,False,
+"v1: FAISS only, plain (first version)",30,everyday,Is there a fine for a loud modified silencer?,True,1
+FAISS only (meaning),1,everyday,What is the fine for riding without a helmet?,True,4
+FAISS only (meaning),2,typo,helmat fine?,True,6
+FAISS only (meaning),3,exact,What is the penalty under section 194D?,False,
+FAISS only (meaning),4,everyday,what is the fine for drunk and drive?,False,
+FAISS only (meaning),5,typo,fine for drnk drivng?,True,6
+FAISS only (meaning),6,everyday,What is the penalty for triple riding on a bike?,True,1
+FAISS only (meaning),7,typo,tripple ridng penalty,True,1
+FAISS only (meaning),8,everyday,What happens if I drive without a licence?,True,6
+FAISS only (meaning),9,typo,driving without licnse fine,True,5
+FAISS only (meaning),10,everyday,What is the fine for using a mobile phone while driving?,True,1
+FAISS only (meaning),11,everyday,Can I talk on the phone while driving a car?,True,1
+FAISS only (meaning),12,everyday,What is the penalty if a minor drives a vehicle?,True,1
+FAISS only (meaning),13,everyday,Can parents be punished if their child drives?,True,2
+FAISS only (meaning),14,everyday,What is the fine for over speeding?,True,2
+FAISS only (meaning),15,everyday,fine for not wearing seat belt,True,1
+FAISS only (meaning),16,everyday,What is the penalty for not giving way to an ambulance?,True,1
+FAISS only (meaning),17,everyday,Is there a fine for honking unnecessarily?,True,1
+FAISS only (meaning),18,everyday,What is the fine for driving without insurance?,True,1
+FAISS only (meaning),19,everyday,fine for using a vehicle without registration,False,
+FAISS only (meaning),20,everyday,What is the penalty for racing on a public road?,True,2
+FAISS only (meaning),21,everyday,Fine for carrying extra passengers in a transport vehicle,True,2
+FAISS only (meaning),22,everyday,What is the fine for overloading a truck?,True,1
+FAISS only (meaning),23,everyday,What if a driver refuses to stop the vehicle for weighing?,True,1
+FAISS only (meaning),24,everyday,What is the fine for running a vehicle without a permit?,True,5
+FAISS only (meaning),25,everyday,What is the fine for driving when disqualified from holding a licence?,True,3
+FAISS only (meaning),26,everyday,What is the penalty for letting someone without a licence drive my vehicle?,True,3
+FAISS only (meaning),27,everyday,What is the fine if a child is not secured with a seat belt?,True,1
+FAISS only (meaning),28,everyday,What is the fine for disobeying a police officer's orders?,True,1
+FAISS only (meaning),29,exact,Which police officers can collect compounding fees in Andhra Pradesh?,True,2
+FAISS only (meaning),30,everyday,Is there a fine for a loud modified silencer?,True,1
+BM25 only (keywords),1,everyday,What is the fine for riding without a helmet?,True,2
+BM25 only (keywords),2,typo,helmat fine?,True,1
+BM25 only (keywords),3,exact,What is the penalty under section 194D?,True,2
+BM25 only (keywords),4,everyday,what is the fine for drunk and drive?,True,3
+BM25 only (keywords),5,typo,fine for drnk drivng?,True,3
+BM25 only (keywords),6,everyday,What is the penalty for triple riding on a bike?,True,1
+BM25 only (keywords),7,typo,tripple ridng penalty,True,1
+BM25 only (keywords),8,everyday,What happens if I drive without a licence?,True,1
+BM25 only (keywords),9,typo,driving without licnse fine,True,2
+BM25 only (keywords),10,everyday,What is the fine for using a mobile phone while driving?,True,1
+BM25 only (keywords),11,everyday,Can I talk on the phone while driving a car?,True,1
+BM25 only (keywords),12,everyday,What is the penalty if a minor drives a vehicle?,True,1
+BM25 only (keywords),13,everyday,Can parents be punished if their child drives?,True,3
+BM25 only (keywords),14,everyday,What is the fine for over speeding?,True,1
+BM25 only (keywords),15,everyday,fine for not wearing seat belt,True,1
+BM25 only (keywords),16,everyday,What is the penalty for not giving way to an ambulance?,True,1
+BM25 only (keywords),17,everyday,Is there a fine for honking unnecessarily?,False,
+BM25 only (keywords),18,everyday,What is the fine for driving without insurance?,True,1
+BM25 only (keywords),19,everyday,fine for using a vehicle without registration,True,1
+BM25 only (keywords),20,everyday,What is the penalty for racing on a public road?,True,1
+BM25 only (keywords),21,everyday,Fine for carrying extra passengers in a transport vehicle,True,4
+BM25 only (keywords),22,everyday,What is the fine for overloading a truck?,True,1
+BM25 only (keywords),23,everyday,What if a driver refuses to stop the vehicle for weighing?,True,1
+BM25 only (keywords),24,everyday,What is the fine for running a vehicle without a permit?,False,
+BM25 only (keywords),25,everyday,What is the fine for driving when disqualified from holding a licence?,True,3
+BM25 only (keywords),26,everyday,What is the penalty for letting someone without a licence drive my vehicle?,True,1
+BM25 only (keywords),27,everyday,What is the fine if a child is not secured with a seat belt?,True,1
+BM25 only (keywords),28,everyday,What is the fine for disobeying a police officer's orders?,False,
+BM25 only (keywords),29,exact,Which police officers can collect compounding fees in Andhra Pradesh?,True,3
+BM25 only (keywords),30,everyday,Is there a fine for a loud modified silencer?,True,1
+Hybrid: FAISS + BM25 (current app),1,everyday,What is the fine for riding without a helmet?,True,2
+Hybrid: FAISS + BM25 (current app),2,typo,helmat fine?,True,2
+Hybrid: FAISS + BM25 (current app),3,exact,What is the penalty under section 194D?,True,6
+Hybrid: FAISS + BM25 (current app),4,everyday,what is the fine for drunk and drive?,True,4
+Hybrid: FAISS + BM25 (current app),5,typo,fine for drnk drivng?,True,2
+Hybrid: FAISS + BM25 (current app),6,everyday,What is the penalty for triple riding on a bike?,True,1
+Hybrid: FAISS + BM25 (current app),7,typo,tripple ridng penalty,True,1
+Hybrid: FAISS + BM25 (current app),8,everyday,What happens if I drive without a licence?,True,1
+Hybrid: FAISS + BM25 (current app),9,typo,driving without licnse fine,True,2
+Hybrid: FAISS + BM25 (current app),10,everyday,What is the fine for using a mobile phone while driving?,True,1
+Hybrid: FAISS + BM25 (current app),11,everyday,Can I talk on the phone while driving a car?,True,1
+Hybrid: FAISS + BM25 (current app),12,everyday,What is the penalty if a minor drives a vehicle?,True,1
+Hybrid: FAISS + BM25 (current app),13,everyday,Can parents be punished if their child drives?,True,2
+Hybrid: FAISS + BM25 (current app),14,everyday,What is the fine for over speeding?,True,1
+Hybrid: FAISS + BM25 (current app),15,everyday,fine for not wearing seat belt,True,1
+Hybrid: FAISS + BM25 (current app),16,everyday,What is the penalty for not giving way to an ambulance?,True,1
+Hybrid: FAISS + BM25 (current app),17,everyday,Is there a fine for honking unnecessarily?,True,1
+Hybrid: FAISS + BM25 (current app),18,everyday,What is the fine for driving without insurance?,True,1
+Hybrid: FAISS + BM25 (current app),19,everyday,fine for using a vehicle without registration,True,2
+Hybrid: FAISS + BM25 (current app),20,everyday,What is the penalty for racing on a public road?,True,1
+Hybrid: FAISS + BM25 (current app),21,everyday,Fine for carrying extra passengers in a transport vehicle,True,2
+Hybrid: FAISS + BM25 (current app),22,everyday,What is the fine for overloading a truck?,True,1
+Hybrid: FAISS + BM25 (current app),23,everyday,What if a driver refuses to stop the vehicle for weighing?,True,1
+Hybrid: FAISS + BM25 (current app),24,everyday,What is the fine for running a vehicle without a permit?,True,5
+Hybrid: FAISS + BM25 (current app),25,everyday,What is the fine for driving when disqualified from holding a licence?,True,2
+Hybrid: FAISS + BM25 (current app),26,everyday,What is the penalty for letting someone without a licence drive my vehicle?,True,1
+Hybrid: FAISS + BM25 (current app),27,everyday,What is the fine if a child is not secured with a seat belt?,True,1
+Hybrid: FAISS + BM25 (current app),28,everyday,What is the fine for disobeying a police officer's orders?,True,1
+Hybrid: FAISS + BM25 (current app),29,exact,Which police officers can collect compounding fees in Andhra Pradesh?,True,3
+Hybrid: FAISS + BM25 (current app),30,everyday,Is there a fine for a loud modified silencer?,True,1
+"v1: FAISS only, plain (first version)",33,everyday,What is the fine for jumping a red light?,False,
+"v1: FAISS only, plain (first version)",34,everyday,fine for no number plate,False,
+"v1: FAISS only, plain (first version)",35,everyday,What is the penalty for driving a vehicle in unsafe condition?,False,
+"v1: FAISS only, plain (first version)",36,everyday,penalty for driving when mentally unfit,True,1
+"v1: FAISS only, plain (first version)",37,everyday,fine for travelling without a ticket in a bus,True,3
+"v1: FAISS only, plain (first version)",38,everyday,penalty for selling unsafe vehicle parts,True,1
+"v1: FAISS only, plain (first version)",39,everyday,What can happen if I don't produce my driving licence when asked?,False,
+"v1: FAISS only, plain (first version)",40,everyday,fine for carrying a heavy load sticking out of the side of the vehicle,True,2
+FAISS only (meaning),33,everyday,What is the fine for jumping a red light?,False,
+FAISS only (meaning),34,everyday,fine for no number plate,False,
+FAISS only (meaning),35,everyday,What is the penalty for driving a vehicle in unsafe condition?,True,5
+FAISS only (meaning),36,everyday,penalty for driving when mentally unfit,True,1
+FAISS only (meaning),37,everyday,fine for travelling without a ticket in a bus,True,3
+FAISS only (meaning),38,everyday,penalty for selling unsafe vehicle parts,True,1
+FAISS only (meaning),39,everyday,What can happen if I don't produce my driving licence when asked?,False,
+FAISS only (meaning),40,everyday,fine for carrying a heavy load sticking out of the side of the vehicle,True,2
+BM25 only (keywords),33,everyday,What is the fine for jumping a red light?,True,1
+BM25 only (keywords),34,everyday,fine for no number plate,True,5
+BM25 only (keywords),35,everyday,What is the penalty for driving a vehicle in unsafe condition?,True,1
+BM25 only (keywords),36,everyday,penalty for driving when mentally unfit,True,1
+BM25 only (keywords),37,everyday,fine for travelling without a ticket in a bus,True,1
+BM25 only (keywords),38,everyday,penalty for selling unsafe vehicle parts,False,
+BM25 only (keywords),39,everyday,What can happen if I don't produce my driving licence when asked?,False,
+BM25 only (keywords),40,everyday,fine for carrying a heavy load sticking out of the side of the vehicle,True,2
+Hybrid: FAISS + BM25 (current app),33,everyday,What is the fine for jumping a red light?,True,3
+Hybrid: FAISS + BM25 (current app),34,everyday,fine for no number plate,True,4
+Hybrid: FAISS + BM25 (current app),35,everyday,What is the penalty for driving a vehicle in unsafe condition?,True,1
+Hybrid: FAISS + BM25 (current app),36,everyday,penalty for driving when mentally unfit,True,1
+Hybrid: FAISS + BM25 (current app),37,everyday,fine for travelling without a ticket in a bus,True,2
+Hybrid: FAISS + BM25 (current app),38,everyday,penalty for selling unsafe vehicle parts,True,2
+Hybrid: FAISS + BM25 (current app),39,everyday,What can happen if I don't produce my driving licence when asked?,False,
+Hybrid: FAISS + BM25 (current app),40,everyday,fine for carrying a heavy load sticking out of the side of the vehicle,True,2

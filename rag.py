@@ -86,27 +86,31 @@ def get_embeddings():
 # The two ranked lists are merged with Reciprocal Rank Fusion (RRF).
 
 QUERY_GLOSSARY = {
-    ("drunk", "drink", "alcohol", "liquor", "intoxicated"):
+    ("drunk", "drink", "alcohol", "liquor", "intoxicated", "185"):
         "driving by a drunken person under the influence of alcohol or drugs breath analyser section 185 ten thousand rupees",
-    ("triple", "three people", "3 people", "pillion", "extra rider"):
+    ("triple", "three people", "3 people", "pillion", "extra rider", "194c"):
         "motor cycle carrying more than one person in addition to the driver pillion rider section 128 section 194C",
-    ("helmet", "headgear"):
+    ("helmet", "headgear", "194d"):
         "protective headgear helmet motor cycle section 129 section 194D",
-    ("licence", "license", "dl "):
+    ("licence", "license", "dl ", "181"):
         "driving without licence section 3 section 181 five thousand rupees",
-    ("phone", "mobile", "cell", "calling", "texting"):
+    ("phone", "mobile", "cell", "calling", "texting", "184"):
         "use of handheld communications devices while driving section 184 dangerous driving",
-    ("minor", "juvenile", "underage", "under 18", "child driving"):
+    ("minor", "juvenile", "underage", "under 18", "child driving", "199a"):
         "offences by juveniles guardian or owner deemed guilty section 199A",
-    ("speed", "overspeed", "speeding"):
+    ("speed", "overspeed", "speeding", "183"):
         "driving at excessive speed section 183",
-    ("seat belt", "seatbelt"):
+    ("seat belt", "seatbelt", "194b"):
         "safety belt section 194B",
-    ("insurance", "uninsured"):
+    ("insurance", "uninsured", "196"):
         "driving uninsured vehicle section 196",
     ("red light", "signal", "jumping"):
         "jumping a red light dangerous driving section 184",
+    ("overload", "excess load", "weight", "weighing"):
+        "driving vehicle exceeding permissible weight excess load tonne section 194",
 }
+# Section numbers are triggers too, so "section 194D" also finds the helmet rule
+# (not just the many lists that only mention "194D").
 
 
 def _fuzzy_words(text: str) -> set[str]:
@@ -168,14 +172,23 @@ class HybridIndex:
         self.faiss = FAISS.from_documents(chunks, embeddings)
         self.bm25 = BM25Okapi([_tokens(c.page_content) for c in chunks])
 
-    def search(self, question: str, k: int = 6, rrf_k: int = 60, rewritten: str | None = None) -> list[tuple[Document, float]]:
+    def search(self, question: str, k: int = 6, rrf_k: int = 60, rewritten: str | None = None,
+               mode: str = "hybrid", expand: bool = True, neighbours: bool = True) -> list[tuple[Document, float]]:
+        """mode: "hybrid" (BM25 + FAISS), "faiss" (meaning only) or "bm25" (words only).
+        expand / neighbours can be switched off to measure what they add (see eval/)."""
+        text = question if not rewritten or rewritten == question else f"{question} {rewritten}"
         # search with the original words + the LLM rewrite (if any) + glossary terms
-        query = expand_query(question if not rewritten or rewritten == question else f"{question} {rewritten}")
+        query = expand_query(text) if expand else text
         pool = max(k * 3, 20)  # look deeper in each list before merging
 
-        semantic = [d for d, _ in self.faiss.similarity_search_with_score(query, k=pool)]
-        bm25_scores = self.bm25.get_scores(_tokens(query))
-        keyword = [self.chunks[i] for i in sorted(range(len(self.chunks)), key=lambda i: -bm25_scores[i])[:pool]]
+        semantic, keyword = [], []
+        if mode not in ("hybrid", "faiss", "bm25"):
+            raise ValueError(f"Unknown search mode {mode!r}")
+        if mode in ("hybrid", "faiss"):
+            semantic = [d for d, _ in self.faiss.similarity_search_with_score(query, k=pool)]
+        if mode in ("hybrid", "bm25"):
+            bm25_scores = self.bm25.get_scores(_tokens(query))
+            keyword = [self.chunks[i] for i in sorted(range(len(self.chunks)), key=lambda i: -bm25_scores[i])[:pool]]
 
         # Reciprocal Rank Fusion: score = sum over lists of 1 / (rrf_k + rank)
         fused: dict[int, float] = {}
@@ -186,11 +199,12 @@ class HybridIndex:
 
         # Always keep the top keyword hits (exact legal words / section numbers),
         # then fill the remaining places by fused score.
-        must = [d.metadata["chunk_id"] for d in keyword[: (k + 1) // 2]]
+        must = [d.metadata["chunk_id"] for d in keyword[: (k + 1) // 2]] if mode == "hybrid" else []
         rest = [c for c in sorted(fused, key=fused.get, reverse=True) if c not in must]
         best = (must + rest)[:k]
         best.sort(key=fused.get, reverse=True)
-        return [(self._with_next(c), fused[c]) for c in best]
+        get = self._with_next if neighbours else (lambda c: self.chunks[c])
+        return [(get(c), fused[c]) for c in best]
 
     def _with_next(self, cid: int) -> Document:
         """Return the chunk joined with the chunk after it (same file).
@@ -207,9 +221,19 @@ def build_index(chunks: list[Document], embeddings) -> HybridIndex:
     return HybridIndex(chunks, embeddings)
 
 
-def retrieve(index: HybridIndex, question: str, k: int = 6, rewritten: str | None = None) -> list[tuple[Document, float]]:
-    """Return the top-k chunks with their fused score (higher = more relevant)."""
-    return index.search(question, k=k, rewritten=rewritten)
+SEARCH_MODES = {
+    "hybrid": "Hybrid: FAISS + BM25 (recommended)",
+    "faiss": "FAISS only (meaning)",
+    "bm25": "BM25 only (keywords)",
+}
+
+
+def retrieve(index: HybridIndex, question: str, k: int = 6, rewritten: str | None = None,
+             mode: str = "hybrid") -> list[tuple[Document, float]]:
+    """Return the top-k chunks with their rank-fusion score (higher = more relevant)."""
+    if mode not in SEARCH_MODES:
+        raise ValueError(f"Unknown search mode {mode!r}; use one of {list(SEARCH_MODES)}")
+    return index.search(question, k=k, rewritten=rewritten, mode=mode)
 
 
 def source_label(doc: Document) -> str:
