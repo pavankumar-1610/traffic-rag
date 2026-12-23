@@ -61,29 +61,40 @@ def index_uploaded(files, chunk_size, chunk_overlap):
 
 
 # ---------- sidebar ----------
-with st.sidebar:
-    st.header("⚙️ Settings")
-    top_k = st.slider("Chunks to retrieve (top-k)", 1, 10, 6)
-    search_mode = st.radio(
-        "Search method",
-        list(rag.SEARCH_MODES),
-        format_func=rag.SEARCH_MODES.get,
-        help="Compare how each search finds chunks. Hybrid is what the app normally uses.",
-    )
-    use_rewrite = st.toggle("Fix spelling with AI before searching", value=True,
-                            help="Turn off when comparing search methods, so each one gets exactly your words.")
-    chunk_size = st.select_slider("Chunk size (characters)", [500, 750, 1000, 1500], value=1000)
-    chunk_overlap = st.select_slider("Chunk overlap", [0, 100, 200, 300], value=200)
-    temperature = st.slider("Temperature", 0.0, 1.0, 0.1, 0.1)
+# Normal users see a clean app. Developer settings appear only when the address
+# ends with ?dev=1 (e.g. for demos or comparing search methods). This hides the
+# settings; it does not secure them.
+DEV_MODE = st.query_params.get("dev") == "1"
 
-    st.divider()
+# Defaults used by everyone (the values that tested best)
+top_k, search_mode, use_rewrite = 6, "hybrid", True
+chunk_size, chunk_overlap, temperature = 1000, 200, 0.1
+
+with st.sidebar:
+    if DEV_MODE:
+        st.header("⚙️ Developer settings")
+        top_k = st.slider("Chunks to retrieve (top-k)", 1, 10, top_k)
+        search_mode = st.radio(
+            "Search method",
+            list(rag.SEARCH_MODES),
+            format_func=rag.SEARCH_MODES.get,
+            help="Compare how each search finds chunks. Hybrid is what the app normally uses.",
+        )
+        use_rewrite = st.toggle("Fix spelling with AI before searching", value=use_rewrite,
+                                help="Turn off when comparing search methods, so each one gets exactly your words.")
+        chunk_size = st.select_slider("Chunk size (characters)", [500, 750, 1000, 1500], value=chunk_size)
+        chunk_overlap = st.select_slider("Chunk overlap", [0, 100, 200, 300], value=chunk_overlap)
+        temperature = st.slider("Temperature", 0.0, 1.0, temperature, 0.1)
+        st.divider()
+
     st.subheader("📄 Documents")
     uploads = st.file_uploader("Optional: use your own PDFs instead", type="pdf", accept_multiple_files=True)
 
     if st.button("Clear chat"):
         st.session_state.messages = []
 
-    st.caption(f"LLM: `{GEMINI_MODEL}` (Google Gemini) · Search: {rag.SEARCH_MODES[search_mode]} · Embeddings: all-MiniLM-L6-v2")
+    if DEV_MODE:
+        st.caption(f"LLM: `{GEMINI_MODEL}` (Google Gemini) · Search: {rag.SEARCH_MODES[search_mode]} · Embeddings: all-MiniLM-L6-v2")
 
 
 # ---------- build / pick the index ----------
@@ -111,7 +122,8 @@ if index is None:
     st.warning("No PDFs found. Put the traffic-law PDFs in the `data/` folder, or upload some in the sidebar.")
     st.stop()
 
-st.caption(f"Indexed {n_pages} pages into {n_chunks} chunks.")
+if DEV_MODE:
+    st.caption(f"Indexed {n_pages} pages into {n_chunks} chunks.")
 
 models = [GEMINI_MODEL] + [m for m in FALLBACK_MODELS if m != GEMINI_MODEL]
 llms = [(m, rag.make_llm(m, GOOGLE_API_KEY, temperature, THINKING_LEVEL)) for m in models]
@@ -146,11 +158,15 @@ def _chain(first, rest):
 
 
 def show_sources(hits, rewritten=None, mode="hybrid"):
-    with st.expander(f"📚 Sources ({len(hits)} chunks · {rag.SEARCH_MODES.get(mode, mode)})"):
-        if rewritten:
+    label = f"📚 Sources ({len(hits)} chunks · {rag.SEARCH_MODES.get(mode, mode)})" if DEV_MODE else "📚 Sources"
+    with st.expander(label):
+        if rewritten and DEV_MODE:
             st.caption(f"🔎 Searched as: {rewritten}")
         for doc, score in hits:
-            st.markdown(f"**{rag.source_label(doc)}** · chunk {doc.metadata.get('chunk_id')} · score {score:.4f}")
+            if DEV_MODE:
+                st.markdown(f"**{rag.source_label(doc)}** · chunk {doc.metadata.get('chunk_id')} · score {score:.4f}")
+            else:
+                st.markdown(f"**{rag.source_label(doc)}**")
             st.text(doc.page_content[:800] + ("..." if len(doc.page_content) > 800 else ""))
             st.divider()
 
